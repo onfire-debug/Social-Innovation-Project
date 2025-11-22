@@ -22,15 +22,22 @@ func _process(delta: float) -> void:
 		return
 	
 	loopIndex = 0
+	var count : int = min(options.size(), min(optionSizes.size(), offsets.size()))
 	
-	for option in options:
+	for i in range(count):
+		var option = options[i]
+		var option_size = optionSizes[i]
+		var offset = offsets[i]
 		distance = option.global_position.distance_to(get_global_mouse_position())
 		
-		if (distance < enterDist * optionSizes[loopIndex]):
-			global_position = option.global_position + Vector2.DOWN * offsets[loopIndex]
+		if (distance < enterDist * option_size):
+			global_position = option.global_position + Vector2.DOWN * offset
 			
 			if (get_parent().canvasItem.visible && Input.is_action_just_pressed("click")):
-				selectorEnabled = false
-				menus[loopIndex].OpenMenu()
+				if (i < menus.size()):
+					selectorEnabled = false
+					menus[i].OpenMenu()
+				else:
+					selectorEnabled = true
 		
 		loopIndex += 1
